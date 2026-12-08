@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HSE Digital Management Toolkit V5.0 — Oil & Gas Gold Edition</title>
+  <script src="https://paddle.com"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #0F172A;
+      background: #F8FAFC;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #F8FAFC; line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; border: 0; }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    .gold-gradient { background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%); }
+
+    .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .font-sans { font-family: inherit; }
+    .sticky { position: sticky; }
+    .absolute { position: absolute; }
+    .relative { position: relative; }
+    .top-0 { top: 0; }
+    .-top-3\.5 { top: -0.875rem; }
+    .right-6 { right: 1.5rem; }
+    .z-50 { z-index: 50; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mt-1 { margin-top: .25rem; }
+    .mt-2 { margin-top: .5rem; }
+    .mt-3 { margin-top: .75rem; }
+    .mt-10 { margin-top: 2.5rem; }
+    .mt-12 { margin-top: 3rem; }
+    .my-6 { margin-top: 1.5rem; margin-bottom: 1.5rem; }
+    .mb-2 { margin-bottom: .5rem; }
+    .mb-3 { margin-bottom: .75rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .mb-8 { margin-bottom: 2rem; }
+    .mb-10 { margin-bottom: 2.5rem; }
+    .mb-14 { margin-bottom: 3.5rem; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .hidden { display: none; }
+    .flex-col { flex-direction: column; }
+    .items-center { align-items: center; }
+    .items-stretch { align-items: stretch; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .gap-4 { gap: 1rem; }
+    .gap-8 { gap: 2rem; }
+    .space-x-3 > :not([hidden]) ~ :not([hidden]) { margin-left: .75rem; }
+    .space-x-8 > :not([hidden]) ~ :not([hidden]) { margin-left: 2rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: .5rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: .75rem; }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .w-full { width: 100%; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-3xl { max-width: 48rem; }
+    .max-w-4xl { max-width: 56rem; }
+    .max-w-6xl { max-width: 72rem; }
+    .max-w-7xl { max-width: 80rem; }
+    .px-2\.5 { padding-left: .625rem; padding-right: .625rem; }
+    .px-3 { padding-left: .75rem; padding-right: .75rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .px-8 { padding-left: 2rem; padding-right: 2rem; }
+    .py-1 { padding-top: .25rem; padding-bottom: .25rem; }
+    .py-1\.5 { padding-top: .375rem; padding-bottom: .375rem; }
+    .py-2 { padding-top: .5rem; padding-bottom: .5rem; }
+    .py-3\.5 { padding-top: .875rem; padding-bottom: .875rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-14 { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+    .py-20 { padding-top: 5rem; padding-bottom: 5rem; }
+    .p-4 { padding: 1rem; }
+    .p-8 { padding: 2rem; }
+    .pt-6 { padding-top: 1.5rem; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-xs { font-size: .75rem; line-height: 1rem; }
+    .text-sm { font-size: .875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .font-black { font-weight: 900; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-wide { letter-spacing: .025em; }
+    .tracking-wider { letter-spacing: .05em; }
+    .tracking-widest { letter-spacing: .1em; }
+    .leading-tight { line-height: 1.25; }
+    .leading-relaxed { line-height: 1.625; }
+    .text-white { color: #fff; }
+    .text-slate-200 { color: #E2E8F0; }
+    .text-slate-300 { color: #CBD5E1; }
+    .text-slate-400 { color: #94A3B8; }
+    .text-slate-500 { color: #64748B; }
+    .text-slate-600 { color: #475569; }
+    .text-slate-700 { color: #334155; }
+    .text-slate-900 { color: #0F172A; }
+    .text-slate-950 { color: #020617; }
+    .text-amber-300 { color: #FCD34D; }
+    .text-amber-400 { color: #FACC15; }
+    .text-amber-600 { color: #D97706; }
+    .text-blue-600 { color: #2563EB; }
+    .bg-white { background-color: #fff; }
+    .bg-slate-50 { background-color: #F8FAFC; }
+    .bg-slate-100 { background-color: #F1F5F9; }
+    .bg-slate-800 { background-color: #1E293B; }
+    .bg-slate-900 { background-color: #0F172A; }
+    .bg-slate-950 { background-color: #020617; }
+    .bg-amber-400 { background-color: #FACC15; }
+    .bg-blue-600 { background-color: #2563EB; }
+    .bg-slate-900\/80 { background-color: rgb(15 23 42 / .8); }
+    .bg-amber-400\/10 { background-color: rgb(250 204 21 / .1); }
+    .border { border-width: 1px; border-style: solid; }
+    .border-2 { border-width: 2px; border-style: solid; }
+    .border-b { border-bottom: 1px solid; }
+    .border-t { border-top: 1px solid; }
+    .border-b-4 { border-bottom-width: 4px; border-bottom-style: solid; }
+    .border-slate-200 { border-color: #E2E8F0; }
+    .border-slate-300 { border-color: #CBD5E1; }
+    .border-slate-600 { border-color: #475569; }
+    .border-slate-700 { border-color: #334155; }
+    .border-slate-800 { border-color: #1E293B; }
+    .border-amber-400 { border-color: #FACC15; }
+    .border-amber-400\/40 { border-color: rgb(250 204 21 / .4); }
+    .rounded { border-radius: .25rem; }
+    .rounded-lg { border-radius: .5rem; }
+    .rounded-xl { border-radius: .75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .shadow-sm { box-shadow: 0 1px 2px rgb(15 23 42 / .08), 0 1px 3px rgb(15 23 42 / .06); }
+    .shadow-md { box-shadow: 0 4px 8px rgb(15 23 42 / .12); }
+    .shadow-lg { box-shadow: 0 10px 18px rgb(15 23 42 / .16); }
+    .shadow-xl { box-shadow: 0 18px 30px rgb(15 23 42 / .2); }
+    .cursor-pointer { cursor: pointer; }
+    .transition { transition: color .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+    .hover\:text-amber-400:hover { color: #FACC15; }
+    .hover\:bg-amber-300:hover { background-color: #FCD34D; }
+    .hover\:bg-blue-700:hover { background-color: #1D4ED8; }
+    .hover\:bg-slate-700:hover { background-color: #334155; }
+    .hover\:bg-slate-800:hover { background-color: #1E293B; }
+    .pricing-button { background: #FACC15 !important; color: #0F172A !important; font-weight: 800 !important; }
+    .pricing-button:hover { background: #FCD34D !important; transform: translateY(-1px); }
+    ul { padding-left: 0; list-style: none; }
+
+    @media (min-width: 640px) {
+      .sm\:flex-row { flex-direction: row; }
+    }
+    @media (min-width: 768px) {
+      .md\:flex { display: flex; }
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .md\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+      .md\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+      .md\:text-6xl { font-size: 3.75rem; line-height: 1; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 767px) {
+      header > div { gap: 1rem; flex-wrap: wrap; }
+      header > div > a { margin-left: auto; }
+      section { scroll-margin-top: 5rem; }
+      .pricing-button { min-height: 3rem; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased">
+
+  <!-- NAVBAR -->
+  <header class="bg-slate-950 text-white sticky top-0 z-50 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <span class="bg-amber-400 text-slate-950 font-black px-2.5 py-1 rounded text-sm">HSE V5.0</span>
+        <span class="font-bold tracking-wide text-lg">Oil &amp; Gas Gold Edition</span>
+      </div>
+      <nav class="hidden md:flex space-x-8 text-sm font-medium text-slate-300">
+        <a href="#architecture" class="hover:text-amber-400 transition">27-Tab Architecture</a>
+        <a href="#ptw" class="hover:text-amber-400 transition">Stage-Gate PTW</a>
+        <a href="#pricing" class="hover:text-amber-400 transition">Editions &amp; Pricing</a>
+        <a href="#compliance" class="hover:text-amber-400 transition">Terms &amp; EULA</a>
+      </nav>
+      <a href="#pricing" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-5 py-2 rounded-lg text-sm transition">
+        Get Instant Access
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="gold-gradient text-white py-20 px-6 border-b-4 border-amber-400">
+    <div class="max-w-6xl mx-auto text-center">
+      <div class="inline-block bg-amber-400/10 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-6">
+        Built for Oil &amp; Gas Field Operations, Shutdowns &amp; EPC Contractors
+      </div>
+      <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6">
+        Enterprise HSE Governance &amp; <span class="text-amber-400">Stage-Gate Digital PTW</span> in One Offline Excel System
+      </h1>
+      <p class="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto mb-10">
+        Deploy a 27-tab operational HSE management system aligned with <strong>IOGP Life-Saving Rules, HSG253 (SIPr), OPITO, CISRS, LOLER / API RP 2D, and BP OMS</strong>. Zero monthly subscriptions. Zero macros. 100% offline data privacy.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <a href="#pricing" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-8 py-4 rounded-xl text-base shadow-lg transition">
+          Compare Editions (From &euro;49 One-Time)
+        </a>
+        <a href="#architecture" class="bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 font-semibold px-8 py-4 rounded-xl text-base transition">
+          Explore the 27 Tabs
+        </a>
+      </div>
+      <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto text-left">
+        <div class="bg-slate-900/80 border border-slate-700 p-4 rounded-xl">
+          <div class="text-amber-400 font-black text-2xl">27 Tabs</div>
+          <div class="text-xs text-slate-400 mt-1">Fully linked ISO 45001 &amp; Oil &amp; Gas registers</div>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-700 p-4 rounded-xl">
+          <div class="text-amber-400 font-black text-2xl">6-Stage PTW</div>
+          <div class="text-xs text-slate-400 mt-1">Sequential sign-off &amp; gas threshold locks</div>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-700 p-4 rounded-xl">
+          <div class="text-amber-400 font-black text-2xl">50 OMS Checks</div>
+          <div class="text-xs text-slate-400 mt-1">12-month audit schedule &amp; auto-CAPA trigger</div>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-700 p-4 rounded-xl">
+          <div class="text-amber-400 font-black text-2xl">100% Local</div>
+          <div class="text-xs text-slate-400 mt-1">Macro-free .xlsx — no cloud or IT block</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 MODULES ARCHITECTURE -->
+  <section id="architecture" class="py-20 px-6 max-w-7xl mx-auto">
+    <div class="text-center mb-14">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900">Complete 4-Module Operational Architecture</h2>
+      <p class="text-slate-600 mt-3 max-w-2xl mx-auto">Every worksheet is interconnected with automated formulas, conditional formatting alerts, and standardized dropdown lists.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      <!-- Module 1 -->
+      <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-600 mb-2">Module 01 — 6 Worksheets</div>
+        <h3 class="text-xl font-bold text-slate-900 mb-3">Planning, 5x5 HIRA Risk &amp; Deviations (MOC)</h3>
+        <ul class="space-y-2 text-sm text-slate-700">
+          <li>&#10003; <strong>01_HSE PLAN:</strong> Master project &amp; shutdown deliverable tracker.</li>
+          <li>&#10003; <strong>01_RISK REGISTER:</strong> Automated 5x5 Initial &amp; Residual Risk engine with 12 pre-loaded Oil &amp; Gas scenarios (Breaking Containment, H2S, Tandem Lift).</li>
+          <li>&#10003; <strong>01_LEGAL REGISTER:</strong> Mapped to HSG253 (SIPr), LOLER, API RP 2D, CISRS, OSHA 1910.146 &amp; ISO 45001.</li>
+          <li>&#10003; <strong>01_DEVIATIONS &amp; MOC:</strong> Mandatory compensatory controls &amp; expiry lock for temporary barrier overrides.</li>
+        </ul>
+      </div>
+
+      <!-- Module 2 -->
+      <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-600 mb-2">Module 02 — 6 Worksheets</div>
+        <h3 class="text-xl font-bold text-slate-900 mb-3">Competence Matrix &amp; International Refresher Cycles</h3>
+        <ul class="space-y-2 text-sm text-slate-700">
+          <li>&#10003; <strong>02_ROLE MATRIX (R-P1):</strong> 12 Oil &amp; Gas roles x 14 modules across New Hire, Core HSE &amp; Critical Role-Specific blocks.</li>
+          <li>&#10003; <strong>Differentiated Validity Cycles:</strong> Site Induction (1y), OPITO H2S/AGT/Rigger (2y), SIPr &amp; LOLER (3y), OPITO MIST (4y), CISRS Scaffolding Supervisor &amp; Inspector (5y).</li>
+          <li>&#10003; <strong>02_CERTIFICATE EXPIRY &amp; TNA:</strong> 30-day renewal alerts, PTW Hold status for expired certs, and training budget planner.</li>
+        </ul>
+      </div>
+
+      <!-- Module 3 -->
+      <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-600 mb-2">Module 03 — 10 Worksheets</div>
+        <h3 class="text-xl font-bold text-slate-900 mb-3">Field Assurance, BP OMS Audits &amp; Spill Control</h3>
+        <ul class="space-y-2 text-sm text-slate-700">
+          <li>&#10003; <strong>03_AUDIT ANNUAL SCHEDULE:</strong> 12-month risk-based audit matrix (Jan&ndash;Dec) across 10 critical themes.</li>
+          <li>&#10003; <strong>03_AUDIT CHECKLISTS (OMS):</strong> 50 standardized field verification checks aligned with BP OMS &amp; IOGP Life-Saving Rules with live theme compliance % and auto-CAPA trigger.</li>
+          <li>&#10003; <strong>03_ENV &amp; SPILL:</strong> LOPC spill prevention, drip trays, drain covers &amp; hazardous waste manifest tracking linked to PTW.</li>
+          <li>&#10003; <strong>03_FIELD ACTIONS (CAPA):</strong> Automated aging days and overdue escalation flags.</li>
+        </ul>
+      </div>
+
+      <!-- Module 4 -->
+      <div id="ptw" class="bg-slate-900 text-white p-8 rounded-2xl shadow-md border-2 border-amber-400">
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">Module 04 — Flagship Gold Feature</div>
+        <h3 class="text-xl font-bold mb-3">Sequential Stage-Gate Digital PTW &amp; Executive KPI</h3>
+        <ul class="space-y-2 text-sm text-slate-200">
+          <li>&#10003; <strong>04_PTW STAGE-GATE FORM:</strong> Strict 6-stage sequential workflow (Performing Auth &rarr; HSE/Env &rarr; SIPr/AEP Isolation &rarr; OPITO AGT Gas Test &rarr; Lifting/CISRS &rarr; Area Authority + Reinstatement Close-Out).</li>
+          <li>&#10003; <strong>Automated Gas Interlock:</strong> Verifies O2 (19.5&ndash;23.5%), LEL (0%), H2S (&le;10 ppm), CO (&le;25 ppm) across Initial, +2h &amp; +4h logs.</li>
+          <li>&#10003; <strong>04_DIGITAL PTW REGISTER:</strong> Tracks 11 critical work types including <strong>Breaking Containment</strong>, Confined Space, Hot Work, Hydrotest &amp; Radiography.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING TIERS (PADDLE READY) -->
+  <section id="pricing" class="py-20 px-6 bg-slate-100 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900">Transparent One-Time Licensing</h2>
+        <p class="text-slate-600 mt-3">Pay once, deploy forever across your project or organization. Instant digital download via Paddle.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-8 items-stretch">
+        <!-- BASIC -->
+        <div class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Edition 01</span>
+            <h3 class="text-2xl font-bold text-slate-900 mt-1">Basic Edition</h3>
+            <h3 class="text-2xl font-bold text-slate-900 mt-1">Basic Edition</h3>
+            <p class="text-sm text-slate-600 mt-2">Core ISO 45001 planning, 5x5 HIRA risk register &amp; field CAPA tracking (14 Tabs).</p>
+            <div class="my-6">
+              <span class="text-4xl font-extrabold text-slate-900">&euro;49</span>
+              <span class="text-sm text-slate-500"> / one-time</span>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-700 mb-8">
+              <li>&#10003; Module 01: HSE Plan, 5x5 Risk, Legal &amp; Objectives</li>
+              <li>&#10003; Module 03: Inspections, BBS, Audits, Incidents, CAPA &amp; Toolbox</li>
+              <li>&#10003; User Guide, Catalogue &amp; Commercial EULA (.docx)</li>
+            </ul>
+          </div>
+          <button onclick="openCheckout('pri_BASIC_REPLACE_ME')" class="pricing-button w-full py-3.5 px-6 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition cursor-pointer">
+            Buy Basic Edition (&euro;49)
+          </button>
+        </div>
+
+        <!-- PRO -->
+        <div class="bg-white rounded-2xl p-8 border border-slate-300 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Edition 02</span>
+            <h3 class="text-2xl font-bold text-slate-900 mt-1">Professional Edition</h3>
+            <p class="text-sm text-slate-600 mt-2">Full Competence Matrix, 12-Month Audit Schedule &amp; 50-Point BP OMS Checklists (24 Tabs).</p>
+            <div class="my-6">
+              <span class="text-4xl font-extrabold text-slate-900">&euro;129</span>
+              <span class="text-sm text-slate-500"> / one-time</span>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-700 mb-8">
+              <li>&#10003; Everything in Basic Edition + Deviations/MOC</li>
+              <li>&#10003; Module 02: Role Matrix (R-P1), Refresher Cycles &amp; TNA</li>
+              <li>&#10003; Module 03: 12-Month Audit Schedule &amp; 50 BP OMS Checks</li>
+              <li>&#10003; Spill Prevention &amp; Hazardous Waste Register</li>
+            </ul>
+          </div>
+          <button onclick="openCheckout('pri_PRO_REPLACE_ME')" class="pricing-button w-full py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition cursor-pointer">
+            Buy Professional Edition (&euro;129)
+          </button>
+        </div>
+
+        <!-- PREMIUM GOLD -->
+        <div class="bg-slate-950 text-white rounded-2xl p-8 border-2 border-amber-400 shadow-xl flex flex-col justify-between relative">
+          <div class="absolute -top-3.5 right-6 bg-amber-400 text-slate-950 text-xs font-black uppercase px-3 py-1 rounded-full">
+            Flagship Oil &amp; Gas
+          </div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Edition 03</span>
+            <h3 class="text-2xl font-bold mt-1">Oil &amp; Gas Gold Edition</h3>
+            <p class="text-sm text-slate-300 mt-2">Complete 27-tab system with Sequential 6-Stage Digital PTW &amp; Executive KPI Dashboard.</p>
+            <div class="my-6">
+              <span class="text-4xl font-extrabold text-amber-400">&euro;249</span>
+              <span class="text-sm text-slate-400"> / one-time</span>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-200 mb-8">
+              <li>&#10003; All 24 Tabs from Professional Edition</li>
+              <li>&#10003; <strong>Sequential 6-Stage Digital PTW Form</strong> (Signature Locks)</li>
+              <li>&#10003; <strong>Breaking Containment, SIPr, AGT, CISRS &amp; LOLER Gates</strong></li>
+              <li>&#10003; Executive KPI Management Dashboard (All 27 Tabs)</li>
+            </ul>
+          </div>
+          <button onclick="openCheckout('pri_GOLD_REPLACE_ME')" class="pricing-button w-full py-4 px-6 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm transition cursor-pointer">
+            Buy Oil &amp; Gas Gold Edition (&euro;249)
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPLIANCE & LEGAL FOOTER (PADDLE REQUIRED) -->
+  <footer id="compliance" class="bg-slate-950 text-slate-400 py-14 px-6 text-xs leading-relaxed border-t border-slate-800">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
+      <div>
+        <h4 class="text-white font-bold uppercase tracking-wider mb-2">License &amp; EULA Summary</h4>
+        <p>Each purchase grants a perpetual, non-exclusive internal business license for one company or project site. Redistribution, public sharing, or commercial resale of the workbook or templates is strictly prohibited.</p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold uppercase tracking-wider mb-2">Operational Safety Disclaimer</h4>
+        <p>This workbook is a management, auditing, and Permit-to-Work support tool. It does not replace statutory regulations, physical energy isolation verification (SIPr/LOTO), calibrated gas detectors, or formal site authority authorization.</p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold uppercase tracking-wider mb-2">Merchant of Record &amp; Refund Policy</h4>
+        <p>Our order process is conducted by our online reseller Paddle.com, who provides customer service inquiries and handles returns. Due to immediate digital file delivery, refunds are governed by Paddle Buyer Terms. Contact: <span class="text-slate-200">esshse.mohamed@gmail.com</span></p>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto mt-10 pt-6 border-t border-slate-800 text-center text-slate-500">
+      &copy; 2026 HSE Digital Management Toolkit V5.0 — Oil &amp; Gas Gold Edition. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Replace with your live Paddle Client-Side Token when ready
+    const PADDLE_CLIENT_TOKEN = "live_REPLACE_WITH_YOUR_PADDLE_TOKEN";
+    if (!PADDLE_CLIENT_TOKEN.includes("REPLACE")) {
+      Paddle.Initialize({ token: PADDLE_CLIENT_TOKEN });
+    }
+
+    function openCheckout(priceId) {
+      if (priceId.includes("REPLACE") || PADDLE_CLIENT_TOKEN.includes("REPLACE")) {
+        alert("Storefront preview mode: Connect your Paddle Price ID (" + priceId + ") in index.html to launch live checkout.");
+        return;
+      }
+      Paddle.Checkout.open({ items: [{ priceId: priceId, quantity: 1 }] });
+    }
+  </script>
+</body>
+</html>
