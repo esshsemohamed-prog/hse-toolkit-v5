@@ -324,7 +324,7 @@
               <li>&#10003; User Guide, Catalogue &amp; Commercial EULA (.docx)</li>
             </ul>
           </div>
-          <button onclick="openCheckout('pri_BASIC_REPLACE_ME')" class="pricing-button w-full py-3.5 px-6 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition cursor-pointer">
+          <button onclick="openCheckout('[TON_PRI_49EUR]')" class="pricing-button w-full py-3.5 px-6 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition cursor-pointer">
             Buy Basic Edition (&euro;49)
           </button>
         </div>
@@ -346,7 +346,7 @@
               <li>&#10003; Spill Prevention &amp; Hazardous Waste Register</li>
             </ul>
           </div>
-          <button onclick="openCheckout('pri_PRO_REPLACE_ME')" class="pricing-button w-full py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition cursor-pointer">
+          <button onclick="openCheckout('[TON_PRI_129EUR]')" class="pricing-button w-full py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition cursor-pointer">
             Buy Professional Edition (&euro;129)
           </button>
         </div>
@@ -371,7 +371,7 @@
               <li>&#10003; Executive KPI Management Dashboard (All 27 Tabs)</li>
             </ul>
           </div>
-          <button onclick="openCheckout('pri_GOLD_REPLACE_ME')" class="pricing-button w-full py-4 px-6 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm transition cursor-pointer">
+          <button onclick="openCheckout('[TON_PRI_249EUR]')" class="pricing-button w-full py-4 px-6 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm transition cursor-pointer">
             Buy Oil &amp; Gas Gold Edition (&euro;249)
           </button>
         </div>
@@ -402,13 +402,33 @@
 
   <script>
     // Replace with your live Paddle Client-Side Token when ready
-    const PADDLE_CLIENT_TOKEN = "live_REPLACE_WITH_YOUR_PADDLE_TOKEN";
-    if (!PADDLE_CLIENT_TOKEN.includes("REPLACE")) {
-      Paddle.Initialize({ token: PADDLE_CLIENT_TOKEN });
+    const PADDLE_CLIENT_TOKEN = "[TON_TOKEN_LIVE]";
+    const DOWNLOAD_LINKS = {
+      "[TON_PRI_49EUR]": "[LIEN_DRIVE_49EUR]",
+      "[TON_PRI_129EUR]": "[LIEN_DRIVE_129EUR]",
+      "[TON_PRI_249EUR]": "[LIEN_DRIVE_249EUR]"
+    };
+
+    if (PADDLE_CLIENT_TOKEN !== "[TON_TOKEN_LIVE]") {
+      Paddle.Initialize({
+        token: PADDLE_CLIENT_TOKEN,
+        eventCallback: function(data) {
+          if (data.name !== "checkout.completed") return;
+
+          const items = data.data && data.data.items;
+          const purchasedItem = Array.isArray(items)
+            ? items.find(function(item) { return DOWNLOAD_LINKS[item.price_id]; })
+            : null;
+
+          if (purchasedItem) {
+            window.location.href = DOWNLOAD_LINKS[purchasedItem.price_id];
+          }
+        }
+      });
     }
 
     function openCheckout(priceId) {
-      if (priceId.includes("REPLACE") || PADDLE_CLIENT_TOKEN.includes("REPLACE")) {
+      if (priceId.startsWith("[TON_PRI_") || PADDLE_CLIENT_TOKEN === "[TON_TOKEN_LIVE]") {
         alert("Storefront preview mode: Connect your Paddle Price ID (" + priceId + ") in index.html to launch live checkout.");
         return;
       }
